@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IR Search System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #080b16;
+            color: white;
+        }
+
+        .container {
+            width: 92%;
+            margin: auto;
+            padding: 35px 0;
+        }
+
+        h1 {
+            color: #22d3ee;
+            font-size: 46px;
+        }
+
+        h2 {
+            color: #a78bfa;
+            margin-top: 40px;
+        }
+
+        .box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .number {
+            color: #22d3ee;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background: #080b16;
+            color: white;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: linear-gradient(90deg, #22d3ee, #a78bfa);
+            border: none;
+            padding: 13px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #22d3ee;
+            color: #080b16;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 4px;
+            font-weight: bold;
+        }
+
+        details {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 10px 0;
+        }
+
+        summary {
+            color: #22d3ee;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .text {
+            margin-top: 12px;
+            line-height: 1.7;
+            max-height: 150px;
+            overflow: auto;
+        }
+
+        .table-box {
+            max-height: 430px;
+            overflow: auto;
+            border: 1px solid #334155;
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #080b16;
+        }
+
+        th {
+            background: #1e1b4b;
+            color: #22d3ee;
+            position: sticky;
+            top: 0;
+        }
+
+        th, td {
+            border: 1px solid #334155;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .one {
+            background: #22d3ee;
+            color: #080b16;
+            font-weight: bold;
+        }
+
+        .zero {
+            background: #111827;
+            color: #64748b;
+        }
+
+        .result {
+            border: 1px solid #22d3ee;
+            background: #052e2f;
+            padding: 14px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>IR Search System</h1>
+    <p>Simple Information Retrieval project with preprocessing, incidence matrix, inverted index, and positional index.</p>
+
+    <div class="cards">
+        <div class="card">
+            <p>Documents</p>
+            <div class="number">{{ doc_ids|length }}</div>
+        </div>
+
+        <div class="card">
+            <p>Vocabulary</p>
+            <div class="number">{{ vocabulary|length }}</div>
+        </div>
+
+        <div class="card">
+            <p>Matrix Size</p>
+            <div class="number">{{ vocabulary|length }} × {{ doc_ids|length }}</div>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>1. Search</h2>
+
+        <form method="POST">
+            <label>Enter Query</label>
+            <input type="text" name="query" placeholder="Example: artificial intelligence" value="{{ query }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if query %}
+            <h3>Processed Query Terms</h3>
+            {% for term in query_tokens %}
+                <span class="badge">{{ term }}</span>
+            {% endfor %}
+
+            <h3>Results</h3>
+            {% if results %}
+                {% for result in results %}
+                    <div class="result">
+                        <b>{{ result.doc_id }} - {{ result.filename }}</b><br>
+                        Score: {{ result.score }}<br>
+                        Matched:
+                        {% for word in result.matched %}
+                            <span class="badge">{{ word }}</span>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No result found.</p>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="box">
+        <h2>2. Text Preprocessing</h2>
+
+        {% for doc_id, data in preprocessing.items() %}
+            <h3>{{ doc_id }} - {{ data.filename }}</h3>
+
+            <details>
+                <summary>Original Text</summary>
+                <div class="text">{{ data.steps.original }}</div>
+            </details>
+
+            <details>
+                <summary>After Lowercase</summary>
+                <div class="text">{{ data.steps.lower }}</div>
+            </details>
+
+            <details>
+                <summary>After Cleaning</summary>
+                <div class="text">{{ data.steps.clean }}</div>
+            </details>
+
+            <details>
+                <summary>After Tokenization</summary>
+                <div class="text">{{ data.steps.tokens | join(" | ") }}</div>
+            </details>
+
+            <details>
+                <summary>Final Tokens After Stopword Removal</summary>
+                <div class="text">{{ data.steps.final_tokens | join(" | ") }}</div>
+            </details>
+        {% endfor %}
+    </div>
+
+    <div class="box">
+        <h2>3. Incidence Matrix</h2>
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>Term</th>
+                    {% for doc in doc_ids %}
+                        <th>{{ doc }}</th>
+                    {% endfor %}
+                </tr>
+
+                {% for term, values in incidence_matrix.items() %}
+                    <tr>
+                        <td>{{ term }}</td>
+                        {% for value in values %}
+                            {% if value == 1 %}
+                                <td class="one">1</td>
+                            {% else %}
+                                <td class="zero">0</td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>4. Inverted Index</h2>
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>Term</th>
+                    <th>Documents</th>
+                </tr>
+
+                {% for term, docs in inverted_index.items() %}
+                    <tr>
+                        <td>{{ term }}</td>
+                        <td>
+                            {% for doc in docs %}
+                                <span class="badge">{{ doc }}</span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>5. Positional Index</h2>
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>Term</th>
+                    <th>Document</th>
+                    <th>Positions</th>
+                </tr>
+
+                {% for term, docs in positional_index.items() %}
+                    {% for doc, positions in docs.items() %}
+                        <tr>
+                            <td>{{ term }}</td>
+                            <td>{{ doc }}</td>
+                            <td>{{ positions }}</td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

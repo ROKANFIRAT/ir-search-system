@@ -1,0 +1,18 @@
+Software engineering is a branch of both computer science and engineering focused on designing, developing, testing, and maintaining software applications.[1] It involves applying engineering principles and computer programming expertise to develop software systems that meet user needs.[2][3][4][5]
+
+A software engineer applies a software development process[2][6] to define, implement, test, manage, and maintain software systems.
+
+Definition
+Notable definitions of software engineering include:
+
+"The systematic application of scientific and technological knowledge, methods, and experience to the design, implementation, testing, and documentation of software."—The Bureau of Labor Statistics—IEEE Systems and software engineering – Vocabulary[22]
+"The application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software."—IEEE Standard Glossary of Software Engineering Terminology[23]
+"An engineering discipline concerned with all aspects of software production." — Ian Sommerville[24]
+"The establishment and use of sound engineering principles in order to economically obtain software that is reliable and works efficiently on real machines."—Fritz Bauer[25]
+"A branch of computer science that deals with the design, implementation, and maintenance of complex computer programs."—Merriam-Webster[26]
+"'Software engineering' encompasses not just the act of writing code, but all of the tools and processes an organization uses to build and maintain that code over time. [...] Software engineering can be thought of as 'programming integrated over time.'"—Software Engineering at Google[27]
+The term has also been used less formally:
+
+As the informal contemporary term for the broad range of activities that were formerly called computer programming and systems analysis[28]
+As the broad term for all aspects of the practice of computer programming, as opposed to the theory of computer programming, which is formally studied as a sub-discipline of computer science[29]
+As the term embodying the advocacy of a specific approach to computer programming, one that urges that it be treated as an engineering discipline rather than an art or a craft, and advocates the codification of recommended practices[30]
